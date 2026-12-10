@@ -1,0 +1,21 @@
+{
+  "note": "Prototype seed. The single entry repeats the text of the EquipScan Figma prototype (screens 3 and 4). It has not yet been checked against cited sources (NFR7) and must not be shown to users before that check. The format is the same as the body of POST /admin/machines.",
+  "machines": [
+    {
+      "name": "Lat Pulldown Machine",
+      "class_label": "lat_pulldown",
+      "reference_photo": null,
+      "muscles": {"primary": ["Lats"], "secondary": ["Biceps", "Rear delts"]},
+      "setup": ["Set the thigh pad so your legs are locked in snugly."],
+      "technique": [
+        "Grip the bar a little wider than your shoulders.",
+        "Pull the bar to your upper chest, elbows down and back.",
+        "Return slowly until your arms are straight."
+      ],
+      "safety": ["Avoid leaning far back or pulling the bar behind your neck."],
+      "sets_and_reps": {"sets": [3, 3], "reps": [10, 12]},
+      "media": [],
+      "sources": ["PLACEHOLDER: text taken from the EquipScan Figma prototype; source check pending (NFR7)"]
+    }
+  ]
+}
