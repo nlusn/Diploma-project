@@ -80,7 +80,7 @@ Artificial Intelligence
 | Role | Name | Responsibility |
 |------|------|----------------|
 | Team member | Sagi Alpyssov | Literature review; analysis of existing apps; recognition model and evaluation; backend and inference service in Python with FastAPI; SQLite database; architecture; technology comparison; repository and YouTrack setup |
-| Team member | Kuat Bereketov | UI/UX design and Figma prototype; mobile app in React Native with TypeScript; admin web panel in React; integration of the API with the clients and integration testing; guidance content; usability testing |
+| Team member | Kuat Bereketov | UI/UX design and Figma prototype; mobile app in Flutter(Dart); admin web panel in React; integration of the API with the clients and integration testing; guidance content; usability testing |
 | Supervisor | Marzhan Turarova | Reviews key deliverables and pull requests |
 
 First names are used in the rest of this document.
