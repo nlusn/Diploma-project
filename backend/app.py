@@ -4,8 +4,10 @@ Run: uvicorn backend.app:app. API docs are served at /docs.
 """
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session, sessionmaker
+from starlette.formparsers import MultiPartParser
 
 from backend import crud, seed
 from backend.classifier import load_classifier
@@ -15,6 +17,38 @@ from backend.deps import get_db, get_settings
 from backend.models import Base
 from backend.routers import admin, machines, recognize
 from backend.schemas import Health
+
+MULTIPART_OVERHEAD = 64 * 1024       # form boundaries and headers around the photo
+
+
+class LimitUploadSize:
+    """Refuse an upload above the limit: at once when Content-Length says so, otherwise while the body arrives.
+
+    Phone apps often send photos without Content-Length (chunked), so the bytes are counted as they come in.
+    """
+
+    def __init__(self, app, path: str, limit: int):
+        self.app, self.path, self.limit = app, path, limit
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] != "POST" or scope["path"] != self.path:
+            return await self.app(scope, receive, send)
+        length = dict(scope["headers"]).get(b"content-length")
+        if length is not None and (not length.isdigit() or int(length) > self.limit):
+            return await JSONResponse({"detail": "file_too_large"}, status_code=413)(scope, receive, send)
+        received = 0
+
+        async def counted_receive():
+            nonlocal received
+            message = await receive()
+            received += len(message.get("body", b""))
+            if received > self.limit:
+                # FastAPI passes an HTTPException raised while it reads the body on as the response
+                raise HTTPException(status_code=413, detail="file_too_large")
+            return message
+
+        await self.app(scope, counted_receive, send)
+
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
@@ -33,6 +67,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="EquipScan API", version="0.2.0", lifespan=lifespan,
                   description="Gym machine recognition and usage guidance. Diploma project, Astana IT University.")
     app.state.settings = settings
+
+    # Starlette writes uploads above 1 MB to a temporary file; keep photos up to the limit in memory (NFR4)
+    MultiPartParser.spool_max_size = settings.max_upload_bytes + MULTIPART_OVERHEAD
+
+    app.add_middleware(LimitUploadSize, path="/recognize", limit=settings.max_upload_bytes + MULTIPART_OVERHEAD)
 
     app.include_router(recognize.router)
     app.include_router(machines.router)
