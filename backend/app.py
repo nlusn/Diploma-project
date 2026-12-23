@@ -5,6 +5,7 @@ Run: uvicorn backend.app:app. API docs are served at /docs.
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session, sessionmaker
 from starlette.formparsers import MultiPartParser
@@ -72,6 +73,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     MultiPartParser.spool_max_size = settings.max_upload_bytes + MULTIPART_OVERHEAD
 
     app.add_middleware(LimitUploadSize, path="/recognize", limit=settings.max_upload_bytes + MULTIPART_OVERHEAD)
+
+    if settings.cors_origins:
+        app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins),
+                           allow_methods=["GET", "POST", "PUT", "DELETE"],
+                           allow_headers=["Authorization", "Content-Type"])
 
     app.include_router(recognize.router)
     app.include_router(machines.router)
