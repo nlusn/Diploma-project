@@ -1,0 +1,131 @@
+{
+  "note": "DEMO CONTENT. Written for the demonstration of the working system, for the six classes of the baseline model plus the lat pulldown from the Figma prototype. It is general, conservative guidance, but it has not been checked against cited sources or by a qualified trainer (NFR7, README 9.3), so it must not be presented as the final content. The real entries are Kuat's content work.",
+  "machines": [
+    {
+      "name": "Bench Press",
+      "class_label": "bench_press",
+      "muscles": {"primary": ["Chest"], "secondary": ["Triceps", "Front delts"]},
+      "setup": [
+        "Lie on the bench with your eyes under the bar.",
+        "Keep both feet flat on the floor."
+      ],
+      "technique": [
+        "Grip the bar a little wider than your shoulders.",
+        "Lower the bar slowly to your mid-chest.",
+        "Press the bar up until your arms are straight."
+      ],
+      "safety": [
+        "Use a spotter or the safety bars when you train alone.",
+        "Keep your head, back and hips on the bench."
+      ],
+      "sets_and_reps": {"sets": [2, 3], "reps": [8, 12]},
+      "sources": ["Demo text written for the demonstration; source check pending (NFR7)"]
+    },
+    {
+      "name": "Stationary Bike",
+      "class_label": "bicycle",
+      "muscles": {"primary": ["Quadriceps"], "secondary": ["Hamstrings", "Glutes", "Calves"]},
+      "setup": [
+        "Set the seat so your knee stays slightly bent at the lowest pedal point.",
+        "Set the handlebars so you can reach them without rounding your back."
+      ],
+      "technique": [
+        "Start at a light resistance.",
+        "Pedal at a steady pace you could keep while talking.",
+        "Raise the resistance in small steps."
+      ],
+      "safety": ["Stop if you feel dizzy, short of breath or pain in your chest."],
+      "duration_minutes": [10, 20],
+      "sources": ["Demo text written for the demonstration; source check pending (NFR7)"]
+    },
+    {
+      "name": "Lat Pulldown Machine",
+      "class_label": "lat_pulldown",
+      "muscles": {"primary": ["Lats"], "secondary": ["Biceps", "Rear delts"]},
+      "setup": ["Set the thigh pad so your legs are locked in snugly."],
+      "technique": [
+        "Grip the bar a little wider than your shoulders.",
+        "Pull the bar to your upper chest, elbows down and back.",
+        "Return slowly until your arms are straight."
+      ],
+      "safety": ["Avoid leaning far back or pulling the bar behind your neck."],
+      "sets_and_reps": {"sets": [3, 3], "reps": [10, 12]},
+      "sources": ["Text from the EquipScan Figma prototype; source check pending (NFR7)"]
+    },
+    {
+      "name": "Leg Press",
+      "class_label": "leg_press",
+      "muscles": {"primary": ["Quadriceps"], "secondary": ["Glutes", "Hamstrings"]},
+      "setup": [
+        "Adjust the back rest so your knees start at about a right angle.",
+        "Place your feet hip-width apart in the middle of the platform."
+      ],
+      "technique": [
+        "Release the safety handles.",
+        "Lower the platform slowly until your knees reach about a right angle.",
+        "Push through your whole foot to straighten your legs."
+      ],
+      "safety": [
+        "Do not lock your knees at the top.",
+        "Keep your lower back pressed against the pad.",
+        "Lock the safety handles before you get out."
+      ],
+      "sets_and_reps": {"sets": [2, 3], "reps": [10, 15]},
+      "sources": ["Demo text written for the demonstration; source check pending (NFR7)"]
+    },
+    {
+      "name": "Pec Deck",
+      "class_label": "pec_deck",
+      "muscles": {"primary": ["Chest"], "secondary": ["Front delts"]},
+      "setup": [
+        "Set the seat so the handles are at chest height.",
+        "Sit with your back flat against the pad."
+      ],
+      "technique": [
+        "Hold the handles with a slight bend in your elbows.",
+        "Bring the handles together in front of your chest.",
+        "Return slowly until you feel a light stretch."
+      ],
+      "safety": ["Do not let the handles pull your arms back behind your shoulders."],
+      "sets_and_reps": {"sets": [2, 3], "reps": [10, 15]},
+      "sources": ["Demo text written for the demonstration; source check pending (NFR7)"]
+    },
+    {
+      "name": "Rowing Machine",
+      "class_label": "rowing",
+      "muscles": {"primary": ["Upper back", "Quadriceps"], "secondary": ["Glutes", "Hamstrings", "Biceps"]},
+      "setup": [
+        "Strap your feet in so the strap crosses the widest part of your foot.",
+        "Set the damper to a low or middle setting."
+      ],
+      "technique": [
+        "Push with your legs first.",
+        "Lean back slightly, then pull the handle to your lower ribs.",
+        "Return in reverse order: arms, body, then legs."
+      ],
+      "safety": ["Keep your back straight; do not round it when you reach forward."],
+      "duration_minutes": [10, 20],
+      "sources": ["Demo text written for the demonstration; source check pending (NFR7)"]
+    },
+    {
+      "name": "Treadmill",
+      "class_label": "treadmill",
+      "muscles": {"primary": ["Quadriceps", "Calves"], "secondary": ["Hamstrings", "Glutes"]},
+      "setup": [
+        "Clip the safety key to your clothing before you start.",
+        "Stand on the side rails, then start the belt at a slow walking speed."
+      ],
+      "technique": [
+        "Walk in the middle of the belt and look forward.",
+        "Raise the speed slowly once you feel steady.",
+        "Slow down to a walk for the last few minutes."
+      ],
+      "safety": [
+        "Do not hold the rails tightly or lean on the console.",
+        "Press the stop button or pull the safety key to stop quickly."
+      ],
+      "duration_minutes": [10, 20],
+      "sources": ["Demo text written for the demonstration; source check pending (NFR7)"]
+    }
+  ]
+}
