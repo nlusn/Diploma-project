@@ -6,17 +6,17 @@ from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy.orm import Session, sessionmaker
 from starlette.formparsers import MultiPartParser
 
 from backend import crud, seed
 from backend.classifier import load_classifier
-from backend.config import Settings
+from backend.config import ROOT, Settings
 from backend.database import make_engine
 from backend.deps import get_db, get_settings
 from backend.models import Base
-from backend.routers import admin, machines, recognize
+from backend.routers import admin, demo, machines, recognize
 from backend.schemas import Health
 
 MULTIPART_OVERHEAD = 64 * 1024       # form boundaries and headers around the photo
@@ -83,11 +83,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(machines.router)
     app.include_router(admin.router)
     app.include_router(admin.protected)
+    if settings.demo_photos:
+        app.include_router(demo.make_router(settings.demo_photos))
 
     @app.get("/health", response_model=Health, tags=["service"])
     def health(request: Request, db: Session = Depends(get_db), s: Settings = Depends(get_settings)):
         return Health(status="ok", model=request.app.state.classifier.model_name,
                       threshold=s.confidence_threshold, machines=crud.count(db))
+
+    @app.get("/", include_in_schema=False)
+    def phone_page():
+        """Small test page for a phone on the same Wi-Fi: take a photo and send it to /recognize."""
+        return FileResponse(ROOT / "static" / "index.html")
 
     return app
 
