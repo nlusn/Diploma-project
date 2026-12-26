@@ -1,0 +1,39 @@
+{
+  "source": "/home/kuhi/equipscan-data/raw/Gym-Equipment-Classifier/data",
+  "seed": 42,
+  "min_side": 128,
+  "hash_distance": 4,
+  "files_found": 1482,
+  "removed": {
+    "near_duplicate": 23,
+    "too_small": 34,
+    "near_duplicate_other_class": 1
+  },
+  "kept": 1424,
+  "per_split": {
+    "train": {
+      "bench_press": 150,
+      "bicycle": 206,
+      "leg_press": 139,
+      "pec_deck": 172,
+      "rowing": 150,
+      "treadmill": 178
+    },
+    "val": {
+      "bench_press": 32,
+      "bicycle": 44,
+      "leg_press": 30,
+      "pec_deck": 37,
+      "rowing": 32,
+      "treadmill": 38
+    },
+    "test": {
+      "bench_press": 33,
+      "bicycle": 45,
+      "leg_press": 29,
+      "pec_deck": 37,
+      "rowing": 33,
+      "treadmill": 39
+    }
+  }
+}
