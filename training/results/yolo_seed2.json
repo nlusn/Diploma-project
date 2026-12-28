@@ -1,0 +1,161 @@
+{
+  "name": "yolo_seed2",
+  "model": "yolov8n-cls.pt",
+  "seed": 2,
+  "epochs": 30,
+  "image_size": 224,
+  "train_time_s": 450.3,
+  "classes": [
+    "bench_press",
+    "bicycle",
+    "leg_press",
+    "pec_deck",
+    "rowing",
+    "treadmill"
+  ],
+  "test_images": 216,
+  "accuracy": 0.9398148148148148,
+  "accuracy_95ci": [
+    0.9074074074074074,
+    0.9675925925925926
+  ],
+  "macro_f1": 0.9380841380841382,
+  "per_class": {
+    "bench_press": {
+      "precision": 0.9375,
+      "recall": 0.9090909090909091,
+      "f1": 0.9230769230769231,
+      "support": 33
+    },
+    "bicycle": {
+      "precision": 0.9347826086956522,
+      "recall": 0.9555555555555556,
+      "f1": 0.945054945054945,
+      "support": 45
+    },
+    "leg_press": {
+      "precision": 0.9615384615384616,
+      "recall": 0.8620689655172413,
+      "f1": 0.9090909090909091,
+      "support": 29
+    },
+    "pec_deck": {
+      "precision": 0.9024390243902439,
+      "recall": 1.0,
+      "f1": 0.9487179487179487,
+      "support": 37
+    },
+    "rowing": {
+      "precision": 0.96875,
+      "recall": 0.9393939393939394,
+      "f1": 0.9538461538461539,
+      "support": 33
+    },
+    "treadmill": {
+      "precision": 0.9487179487179487,
+      "recall": 0.9487179487179487,
+      "f1": 0.9487179487179487,
+      "support": 39
+    }
+  },
+  "confusion_matrix": [
+    [
+      30,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      43,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      25,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      37,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      31,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      0,
+      37
+    ]
+  ],
+  "threshold_sweep": [
+    {
+      "threshold": 0.0,
+      "answered_share": 1.0,
+      "accuracy_on_answered": 0.9398148148148148,
+      "wrong_names_share_of_all": 0.06018518518518518
+    },
+    {
+      "threshold": 0.3,
+      "answered_share": 1.0,
+      "accuracy_on_answered": 0.9398148148148148,
+      "wrong_names_share_of_all": 0.06018518518518518
+    },
+    {
+      "threshold": 0.4,
+      "answered_share": 0.9953703703703703,
+      "accuracy_on_answered": 0.9395348837209302,
+      "wrong_names_share_of_all": 0.06018518518518518
+    },
+    {
+      "threshold": 0.5,
+      "answered_share": 0.9861111111111112,
+      "accuracy_on_answered": 0.9483568075117371,
+      "wrong_names_share_of_all": 0.05092592592592592
+    },
+    {
+      "threshold": 0.6,
+      "answered_share": 0.9675925925925926,
+      "accuracy_on_answered": 0.9521531100478469,
+      "wrong_names_share_of_all": 0.046296296296296294
+    },
+    {
+      "threshold": 0.7,
+      "answered_share": 0.9444444444444444,
+      "accuracy_on_answered": 0.9656862745098039,
+      "wrong_names_share_of_all": 0.032407407407407406
+    },
+    {
+      "threshold": 0.8,
+      "answered_share": 0.9305555555555556,
+      "accuracy_on_answered": 0.9800995024875622,
+      "wrong_names_share_of_all": 0.018518518518518517
+    },
+    {
+      "threshold": 0.9,
+      "answered_share": 0.8981481481481481,
+      "accuracy_on_answered": 0.9896907216494846,
+      "wrong_names_share_of_all": 0.009259259259259259
+    }
+  ]
+}

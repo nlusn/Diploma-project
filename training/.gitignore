@@ -1,0 +1,3 @@
+# downloaded and trained model weights stay out of the repository (DIP-24)
+*.pt
+logs/
