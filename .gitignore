@@ -503,3 +503,6 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
+
+# EquipScan: the SQLite database is rebuilt from backend/seed.json (risk R9)
+/data/
